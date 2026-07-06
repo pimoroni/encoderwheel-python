@@ -56,7 +56,7 @@ current_time = time.monotonic()
 # Run the update loop forever
 while True:
 
-    # Read whether or not the wheen centre has been pressed
+    # Read whether or not the wheel centre has been pressed
     centre_pressed = wheel.pressed(CENTRE)
     if centre_pressed and centre_pressed != last_centre_pressed:
         if state == IDLE:           # If we're currently idle, switch to counting
