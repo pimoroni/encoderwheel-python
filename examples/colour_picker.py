@@ -90,7 +90,7 @@ while True:
     if changed:
         # Print the colour at the current hue, saturation, and brightness
         r, g, b = [int(c * 255) for c in hsv_to_rgb(position / NUM_LEDS, saturation, brightness)]
-        print("Colour Code = #", hex(r)[2:].zfill(2), hex(g)[2:].zfill(2), hex(b)[2:].zfill(2), sep="")
+        print("Colour Code = #", f"{r:02x}", f"{g:02x}", f"{b:02x}", sep="")
 
         # Set the LED at the current position to either the actual colour,
         # or an inverted version to show a "selection marker"
@@ -100,7 +100,7 @@ while True:
             wheel.set_rgb(position, 255 - r, 255 - g, 255 - b)
 
         # Set the LEDs below the current position
-        for i in range(0, position):
+        for i in range(position):
             wheel.set_hsv(i, i / NUM_LEDS, saturation, brightness)
 
         # Set the LEDs after the current position

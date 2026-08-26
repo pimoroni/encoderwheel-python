@@ -42,10 +42,7 @@ def led_brightness_at(led, position, half_width=1, span=1):
     brightness = 0.0
     upper = position + half_width
     lower = position - half_width
-    if led > position:
-        brightness = clamp((upper - led) / span, 0.0, 1.0)
-    else:
-        brightness = clamp((led - lower) / span, 0.0, 1.0)
+    brightness = clamp((upper - led) / span, 0.0, 1.0) if led > position else clamp((led - lower) / span, 0.0, 1.0)
 
     # Handle the LEDs being in a circle
     if upper >= NUM_LEDS:

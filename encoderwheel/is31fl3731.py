@@ -1,5 +1,6 @@
 """Driver for the IS31FL3731."""
 import atexit
+import contextlib
 import time
 
 from smbus2 import SMBus
@@ -84,14 +85,14 @@ class Matrix:
         if self.i2c is None:
             try:
                 self.i2c = SMBus(1)
-            except IOError as e:
+            except OSError as e:
                 if hasattr(e, 'errno') and e.errno == 2:
                     e.strerror += '\n\nMake sure you\'ve enabled i2c in your Raspberry Pi configuration.\n'
                 raise e
 
         try:
             self._reset()
-        except IOError as e:
+        except OSError as e:
             if hasattr(e, 'errno') and e.errno == 5:
                 e.strerror += '\n\nMake sure your LED SHIM is attached, and double-check your soldering.\n'
             raise e
@@ -186,10 +187,8 @@ class Matrix:
         """
         self._current_frame = 0
 
-        try:
+        with contextlib.suppress(AttributeError):
             del self.buf
-        except AttributeError:
-            pass
 
         self.buf = [[0, 0, 0, 1.0] for x in range(self._width)]
 
@@ -221,13 +220,13 @@ class Matrix:
 
         for c in (r, g, b):
             if c > 255 or c < 0:
-                raise ValueError('Value {} out of range. RGB values should be between 0 and 255'.format(c))
+                raise ValueError(f'Value {c} out of range. RGB values should be between 0 and 255')
 
         try:
             self.buf[x] = r, g, b, brightness
 
         except IndexError:
-            raise ValueError('x position ({}) is out of range!'.format(x))
+            raise ValueError(f'x position ({x}) is out of range!') from None
 
     def get_shape(self):
         """Get the size/shape of the display.
@@ -242,7 +241,7 @@ class Matrix:
         """Show the buffer contents on the display."""
         self.setup()
 
-        next_frame = 0 if self._current_frame == 1 else 0
+        next_frame = 0 if self._current_frame == 1 else 1
 
         output = [0 for x in range(144)]
 

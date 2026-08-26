@@ -75,7 +75,7 @@ while True:
     # If we're idle, perform a pulsing animation to show the stopwatch is ready to go
     if state == IDLE:
         percent_along = min(idle_update / UPDATES_PER_PULSE, 1.0)
-        brightness = ((math.cos(percent_along * math.pi * 2) + 1.0) / 2.0) * ((IDLE_PULSE_MAX - IDLE_PULSE_MIN)) + IDLE_PULSE_MIN
+        brightness = ((math.cos(percent_along * math.pi * 2) + 1.0) / 2.0) * (IDLE_PULSE_MAX - IDLE_PULSE_MIN) + IDLE_PULSE_MIN
         # Update all the LEDs
         for i in range(NUM_LEDS):
             wheel.set_hsv(i, 0.0, 0.0, brightness)

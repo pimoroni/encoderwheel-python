@@ -27,7 +27,7 @@ GP9 = 9
 GPIOS = (GP7, GP8, GP9)
 
 
-class EncoderWheel():
+class EncoderWheel:
     ENC_CHANNEL = 1
     ENC_TERMS = (3, 12)
 
