@@ -1,12 +1,16 @@
 import time
 from colorsys import hsv_to_rgb
+from importlib.metadata import PackageNotFoundError, version
 
 from ioexpander import IN_PU, IOE
 from ioexpander.encoder import Encoder
 
 from encoderwheel import is31fl3731
 
-__version__ = '0.0.1'
+try:
+    __version__ = version("encoderwheel")
+except PackageNotFoundError:
+    __version__ = "0.0.0"
 
 DEFAULT_IOE_I2C_ADDR = 0x13
 DEFAULT_LED_I2C_ADDR = 0x77
